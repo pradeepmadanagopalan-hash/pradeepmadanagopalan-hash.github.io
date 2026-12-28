@@ -1,16 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pradeep Madana Gopalan | Projects</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pradeep Madana Gopalan | Automotive Engineer</title>
+<style>
+:root{--bg:#f7f9fb;--ink:#14212e;--muted:#4d5d6c;--line:#cfd8e1;--accent:#0b5cad;--band:#10273f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e6edf3;--muted:#a3b2c0;--line:#2b3a49;--accent:#6fb3ff;--band:#172b42}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:auto;padding:0 20px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:18px;padding-top:14px;padding-bottom:14px}
+nav a{text-decoration:none;color:var(--ink)}
+header{background:var(--band);color:#fff;padding:56px 0;border-bottom:6px solid #f2b705}
+header h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 8px}
+header a{color:#fff;margin-right:18px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 18px;font-size:1.6rem}
+h3{margin:0;font-size:1.15rem}
+.muted{color:var(--muted);margin:2px 0 8px}
+.row{display:grid;grid-template-columns:180px 1fr;gap:16px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+img,video,iframe{max-width:100%;width:100%;border-radius:4px}
+iframe{aspect-ratio:16/9;border:0}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+</style>
 </head>
 <body>
-  <h1>Hi, I'm Pradeep Madana Gopalan</h1>
-  <p>I am an Automotive Engineer</p>
+<nav><div class="wrap">
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#media">Media</a><a href="#blog">Blog</a><a href="#references">References</a>
+</div></nav>
+
+<header><div class="wrap">
+  <h1>Pradeep Madana Gopalan</h1>
+  <p>Automotive Engineer</p>
+  <a href="https://github.com/pradeepmadanagopalan-hash">GitHub</a>
+  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>
+  <a href="mailto:YOUR-EMAIL">Email me</a>
+</div></header>
+
+<main class="wrap">
+<section id="about">
+  <h2>About</h2>
+  <!-- To add your photo: upload images/profile.jpg, then remove the comment marks around the next line -->
+  <!-- <img src="images/profile.jpg" alt="Pradeep Madana Gopalan" style="max-width:220px"> -->
+  <p>I am an automotive engineer. [Add 2 or 3 sentences: your specialism, years of experience and the role you want next.]</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="row"><h3>Automotive</h3><div>[e.g. vehicle systems, diagnostics, CAN bus]</div></div>
+  <div class="row"><h3>Data and software</h3><div>[e.g. Python, SQL, data pipelines]</div></div>
+  <div class="row"><h3>Tools</h3><div>[e.g. MATLAB, CANalyzer, Git]</div></div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="row">
+    <div class="muted">[2023 to present]</div>
+    <div><h3>[Job title]</h3><p class="muted">[Company, city]</p><p>[What you did and the measurable result.]</p></div>
+  </div>
+  <div class="row">
+    <div class="muted">[2020 to 2023]</div>
+    <div><h3>[Job title or degree]</h3><p class="muted">[Company or university]</p><p>[What you did and the result.]</p></div>
+  </div>
+</section>
+
+<section id="projects">
   <h2>Projects</h2>
-  <ul>
-    <li><a href="https://github.com/pradeepmadanagopalan-hash/Commercial-Vehicle-Telemetry-Analytics-Pipeline">Commercial Vehicle Telemetry Analytics Pipeline</a>: Vehicle Data Analytics</li>
-  </ul>
+  <div class="grid">
+    <article>
+      <h3>Commercial Vehicle Telemetry Analytics Pipeline</h3>
+      <p>Vehicle data analytics. [Add the problem, your approach, the tools and the result.]</p>
+      <a href="https://github.com/pradeepmadanagopalan-hash/Commercial-Vehicle-Telemetry-Analytics-Pipeline">View the code</a>
+    </article>
+  </div>
+</section>
+
+<section id="media">
+  <h2>Pictures and videos</h2>
+  <div class="grid">
+    <!-- Picture: upload to the images folder, then remove the comment marks -->
+    <!-- <figure style="margin:0"><img src="images/photo1.jpg" alt="Describe the photo"><figcaption>Caption</figcaption></figure> -->
+    <!-- Small video file (MP4) -->
+    <!-- <video controls src="videos/demo.mp4"></video> -->
+    <!-- YouTube video: replace VIDEO_ID -->
+    <!-- <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Project demo" allowfullscreen></iframe> -->
+    <p class="muted">Project photos and demos coming soon.</p>
+  </div>
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  <!-- Copy this block for each new post -->
+  <article>
+    <h3><a href="blog/first-post.html">[Title of your first post]</a></h3>
+    <p class="muted">[Date]. [One-line summary.]</p>
+  </article>
+</section>
+
+<section id="references">
+  <h2>References</h2>
+  <p>Available on request.</p>
+</section>
+</main>
+<footer class="wrap"><p class="muted">© 2026 Pradeep Madana Gopalan</p></footer>
 </body>
 </html>
