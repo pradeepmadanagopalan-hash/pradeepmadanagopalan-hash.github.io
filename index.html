@@ -27,6 +27,16 @@ h3{margin:0;font-size:1.15rem}
 img,video,iframe{max-width:100%;width:100%;border-radius:4px}
 iframe{aspect-ratio:16/9;border:0}
 @media (max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+header .wrap{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:28px}
+.photo{width:180px;height:180px;border-radius:50%;border:4px solid #f2b705;display:grid;place-items:center;color:#c9d6e3;flex:none;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+nav{position:sticky;top:0;background:var(--bg);z-index:5}
+nav a:hover{color:var(--accent)}
+section{scroll-margin-top:90px}
+h2{border-left:5px solid #f2b705;padding-left:12px}
+article{border:1px solid var(--line);border-radius:8px;padding:20px}
+#blog article+article{margin-top:16px}
+header a{display:inline-block;border:1px solid #8fa6bd;border-radius:6px;padding:6px 14px;margin:0 8px 8px 0;text-decoration:none}
 </style>
 </head>
 <body>
@@ -35,18 +45,20 @@ iframe{aspect-ratio:16/9;border:0}
 </div></nav>
 
 <header><div class="wrap">
+  <div>
   <h1>Pradeep Madana Gopalan</h1>
   <p>Automotive Engineer</p>
   <a href="https://github.com/pradeepmadanagopalan-hash">GitHub</a>
   <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>
   <a href="mailto:YOUR-EMAIL">Email me</a>
+</div>
+  <!-- Photo: replace the word Photo with <img src="images/profile.jpg" alt="Pradeep Madana Gopalan"> -->
+  <div class="photo">Photo</div>
 </div></header>
 
 <main class="wrap">
 <section id="about">
   <h2>About</h2>
-  <!-- To add your photo: upload images/profile.jpg, then remove the comment marks around the next line -->
-  <!-- <img src="images/profile.jpg" alt="Pradeep Madana Gopalan" style="max-width:220px"> -->
   <p>I am an automotive engineer. [Add 2 or 3 sentences: your specialism, years of experience and the role you want next.]</p>
 </section>
 
@@ -94,6 +106,22 @@ iframe{aspect-ratio:16/9;border:0}
 </section>
 
 <section id="blog">
+  <h2>Blog</h2>
+  <!-- Copy this block for each new post -->
+  <article>
+    <h3><a href="blog/first-post.html">[Title of your first post]</a></h3>
+    <p class="muted">[Date]. [One-line summary.]</p>
+  </article>
+</section>
+
+<section id="references">
+  <h2>References</h2>
+  <p>Available on request.</p>
+</section>
+</main>
+<footer class="wrap"><p class="muted">© 2026 Pradeep Madana Gopalan</p></footer>
+</body>
+</html>
   <h2>Blog</h2>
   <!-- Copy this block for each new post -->
   <article>
