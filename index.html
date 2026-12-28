@@ -37,11 +37,26 @@ h2{border-left:5px solid #f2b705;padding-left:12px}
 article{border:1px solid var(--line);border-radius:8px;padding:20px}
 #blog article+article{margin-top:16px}
 header a{display:inline-block;border:1px solid #8fa6bd;border-radius:6px;padding:6px 14px;margin:0 8px 8px 0;text-decoration:none}
+.job{display:grid;grid-template-columns:110px 1fr;gap:20px;margin-bottom:16px}
+.logo{width:110px;height:70px;background:#fff;color:#4d5d6c;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;padding:8px}
+.logo img{max-height:100%;object-fit:contain}
+.job p:last-child{margin:0}
+@media (max-width:600px){.job{grid-template-columns:1fr}}
+.stage.on{display:grid;overflow:hidden;padding:12px 0}
+.stage.on .job{grid-area:1/1;justify-self:center;width:60%;margin:0;display:block;background:var(--bg);transition:transform .7s,opacity .7s;opacity:0;visibility:hidden;transform:scale(.8)}
+.stage.on .job.main{opacity:1;visibility:visible;transform:none;z-index:2;border:2px solid #f2b705}
+.stage.on .job.left{opacity:.4;visibility:visible;transform:translateX(-72%) scale(.8);cursor:pointer}
+.stage.on .job.right{opacity:.4;visibility:visible;transform:translateX(72%) scale(.8);cursor:pointer}
+.stage.on .logo{margin-bottom:12px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px}
+.ctl button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 14px;cursor:pointer}
+@media (max-width:600px){.stage.on .job{width:82%}}
+@media (prefers-reduced-motion:reduce){.stage.on .job{transition:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#media">Media</a><a href="#blog">Blog</a><a href="#references">References</a>
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#media">Media</a><a href="#blog">Blog</a><a href="#references">References</a>
 </div></nav>
 
 <header><div class="wrap">
@@ -62,6 +77,43 @@ header a{display:inline-block;border:1px solid #8fa6bd;border-radius:6px;padding
   <p>I am an automotive engineer. [Add 2 or 3 sentences: your specialism, years of experience and the role you want next.]</p>
 </section>
 
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="stage">
+  <article class="job">
+    <!-- Logo: replace the text with <img src="images/daimler.png" alt="Daimler logo"> -->
+    <div class="logo">Daimler</div>
+    <div><h3>Daimler Truck AG</h3><p>Master Thesis, AI Powertrain Optimisation</p><p class="muted">Stuttgart · Jul 2025 – Mar 2026</p></div>
+  </article>
+  <article class="job">
+    <!-- Logo: replace the text with <img src="images/bosch.png" alt="Bosch logo"> -->
+    <div class="logo">Bosch</div>
+    <div><h3>Robert Bosch GmbH</h3><p>Intern, vehicle dynamics controls (V&amp;V)</p><p class="muted">Stuttgart · Oct 2024 – Apr 2025</p></div>
+  </article>
+  <article class="job">
+    <!-- Logo: replace the text with <img src="images/ika.png" alt="ika logo"> -->
+    <div class="logo">ika</div>
+    <div><h3>Institut für Kraftfahrzeuge (ika)</h3><p>Student Assistant, battery electric trucks</p><p class="muted">Aachen · May 2023 – Jun 2024</p></div>
+  </article>
+  <article class="job">
+    <!-- Logo: replace the text with <img src="images/raptee.png" alt="Raptee logo"> -->
+    <div class="logo">Raptee</div>
+    <div><h3>Raptee.HV (electric two-wheeler startup)</h3><p>Vehicle Dynamics Engineer</p><p class="muted">Chennai · Jan 2021 – Jun 2022</p></div>
+  </article>
+  <article class="job">
+    <!-- Logo: replace the text with <img src="images/siemens.png" alt="Siemens logo"> -->
+    <div class="logo">Siemens</div>
+    <div><h3>Siemens Healthineers</h3><p>Project Trainee, smart systems</p><p class="muted">Erlangen · Jun 2020 – Aug 2020</p></div>
+  </article>
+  <article class="job">
+    <!-- Logo: replace the text with <img src="images/shaurya.png" alt="Shaurya logo"> -->
+    <div class="logo">Shaurya</div>
+    <div><h3>Shaurya Racing (Formula Student)</h3><p>Vehicle Dynamics and Performance Testing Lead</p><p class="muted">Chennai · Apr 2018 – Mar 2021</p></div>
+  </article>
+  </div>
+  <div class="ctl"><button type="button" id="prev" aria-label="Previous experience">‹</button><span id="count"></span><button type="button" id="next" aria-label="Next experience">›</button><button type="button" id="pause">Pause</button></div>
+</section>
+
 <section id="skills">
   <h2>Skills</h2>
   <div class="row"><h3>Automotive</h3><div>[e.g. vehicle systems, diagnostics, CAN bus]</div></div>
@@ -69,17 +121,7 @@ header a{display:inline-block;border:1px solid #8fa6bd;border-radius:6px;padding
   <div class="row"><h3>Tools</h3><div>[e.g. MATLAB, CANalyzer, Git]</div></div>
 </section>
 
-<section id="experience">
-  <h2>Experience</h2>
-  <div class="row">
-    <div class="muted">[2023 to present]</div>
-    <div><h3>[Job title]</h3><p class="muted">[Company, city]</p><p>[What you did and the measurable result.]</p></div>
-  </div>
-  <div class="row">
-    <div class="muted">[2020 to 2023]</div>
-    <div><h3>[Job title or degree]</h3><p class="muted">[Company or university]</p><p>[What you did and the result.]</p></div>
-  </div>
-</section>
+
 
 <section id="projects">
   <h2>Projects</h2>
@@ -120,21 +162,33 @@ header a{display:inline-block;border:1px solid #8fa6bd;border-radius:6px;padding
 </section>
 </main>
 <footer class="wrap"><p class="muted">© 2026 Pradeep Madana Gopalan</p></footer>
-</body>
-</html>
-  <h2>Blog</h2>
-  <!-- Copy this block for each new post -->
-  <article>
-    <h3><a href="blog/first-post.html">[Title of your first post]</a></h3>
-    <p class="muted">[Date]. [One-line summary.]</p>
-  </article>
-</section>
-
-<section id="references">
-  <h2>References</h2>
-  <p>Available on request.</p>
-</section>
-</main>
-<footer class="wrap"><p class="muted">© 2026 Pradeep Madana Gopalan</p></footer>
+<script>
+(function(){
+  var stage=document.querySelector('.stage'), cards=stage.querySelectorAll('.job'), n=cards.length, i=0;
+  var btn=document.getElementById('pause'), count=document.getElementById('count');
+  var paused=matchMedia('(prefers-reduced-motion: reduce)').matches, hover=false;
+  stage.classList.add('on');
+  function show(k){
+    i=(k+n)%n;
+    cards.forEach(function(c,j){
+      c.classList.toggle('main',j===i);
+      c.classList.toggle('left',j===(i-1+n)%n);
+      c.classList.toggle('right',j===(i+1)%n);
+    });
+    count.textContent=(i+1)+' / '+n;
+    btn.textContent=paused?'Play':'Pause';
+  }
+  var timer;
+  function restart(){clearInterval(timer);timer=setInterval(function(){if(!paused&&!hover)show(i+1)},5000)}
+  function go(k){show(k);restart()}
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  btn.onclick=function(){paused=!paused;show(i);restart()};
+  cards.forEach(function(c,j){c.onclick=function(){if(j!==i)go(j)}});
+  stage.onpointerenter=function(e){if(e.pointerType==='mouse')hover=true};
+  stage.onpointerleave=function(){hover=false};
+  show(0);restart();
+})();
+</script>
 </body>
 </html>
