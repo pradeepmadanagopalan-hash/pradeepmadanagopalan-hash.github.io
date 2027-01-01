@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validating Software-Defined Vehicles | Pradeep Madana Gopalan</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:680px;margin:auto;padding:30px 20px;font:18px/1.7 "Segoe UI",system-ui,sans-serif}
+h1{line-height:1.2}
+h2{margin-top:32px}
+.flow{border-left:4px solid #f2b705;padding-left:14px;font-weight:600}
+</style>
+</head>
+<body>
+<p><a href="../index.html#blog">← Back to home</a></p>
+<h1>Software-Defined Vehicles: What Changes for Validation?</h1>
+<p>21 December 2026</p>
+<p>In a software-defined vehicle (SDV), many functions are shaped by software that can be updated over the air after the car has been sold. Release is no longer the finish line for validation.</p>
+<figure style="margin:24px 0;text-align:center"><svg viewBox="0 0 400 390" style="width:100%;max-width:400px" text-anchor="middle" role="img" aria-label="Continuous validation loop from software change to field monitoring and back"><rect x="50" y="10" width="300" height="44" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="38" fill="#fff" font-size="17" font-weight="bold">1. Software change</text><path d="M200 56v17m-6-6l6 6 6-6" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="50" y="76" width="300" height="44" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="104" fill="#fff" font-size="17" font-weight="bold">2. Impact analysis</text><path d="M200 122v17m-6-6l6 6 6-6" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="50" y="142" width="300" height="44" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="170" fill="#fff" font-size="17" font-weight="bold">3. Virtual tests</text><path d="M200 188v17m-6-6l6 6 6-6" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="50" y="208" width="300" height="44" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="236" fill="#fff" font-size="17" font-weight="bold">4. Hardware and road tests</text><path d="M200 254v17m-6-6l6 6 6-6" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="50" y="274" width="300" height="44" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="302" fill="#fff" font-size="17" font-weight="bold">5. Staged rollout</text><path d="M200 320v17m-6-6l6 6 6-6" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="50" y="340" width="300" height="44" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="368" fill="#fff" font-size="17" font-weight="bold">6. Field monitoring</text><path d="M50 362H20V32H46m-8-7l8 7-8 7" fill="none" stroke="#f2b705" stroke-width="3"/></svg><figcaption>The continuous validation loop</figcaption></figure>
+<h2>What changes</h2>
+<p><strong>Regression testing becomes continuous.</strong> A small change in one service can affect another, so teams need to know which tests each change should trigger.</p>
+<p><strong>More testing moves to virtual environments.</strong> Simulation, SiL and virtual ECUs give fast feedback. HiL and road tests remain essential to show that the models match reality.</p>
+<p><strong>Variants multiply.</strong> Vehicles on the road may combine different hardware and software versions. Validation has to cover the combinations that actually exist.</p>
+<p><strong>Safety and security travel together.</strong> UN Regulations R155 and R156 address cybersecurity and software update management. An update must be traceable, protected and recoverable if it fails.</p>
+<h2>Sample projects and applications</h2>
+<p>These are project ideas to illustrate the approach.</p>
+<ul>
+<li><strong>Smart regression selector:</strong> map software changes to requirements and run the affected tests first.</li>
+<li><strong>SiL pipeline:</strong> run braking or traction control scenarios automatically on every code change.</li>
+<li><strong>Rollout monitor:</strong> compare fleet signals before and after an update and flag unusual behaviour.</li>
+</ul>
+<h2>My takeaway</h2>
+<p>The challenge is less about running more tests and more about choosing the right ones and keeping evidence for each release. Good traceability and automation turn validation from a final gate into a continuous habit.</p>
+</body>
+</html>
