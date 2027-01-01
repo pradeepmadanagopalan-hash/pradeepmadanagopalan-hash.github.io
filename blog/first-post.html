@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How RAG Is Used in Automotive | Pradeep Madana Gopalan</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:680px;margin:auto;padding:30px 20px;font:18px/1.7 "Segoe UI",system-ui,sans-serif}
+h1{line-height:1.2}
+h2{margin-top:32px}
+.flow{border-left:4px solid #f2b705;padding-left:14px;font-weight:600}
+</style>
+</head>
+<body>
+<p><a href="../index.html#blog">← Back to home</a></p>
+<h1>Grounding AI in Engineering Reality: RAG in Automotive</h1>
+<p>21 November 2026</p>
+
+<p>A large language model can explain what a fault code is. It usually cannot tell you what a particular code means on a particular vehicle, with a particular software release, unless someone gives it that information. Retrieval-augmented generation (RAG) is one way to do that.</p>
+
+<h2>What is RAG?</h2>
+<p>Instead of relying only on what a model learned during training, a RAG system first searches a trusted collection of documents, then asks the model to answer using what it found.</p>
+<figure style="margin:24px 0;text-align:center"><svg viewBox="0 0 400 390" style="width:100%;max-width:400px" fill="#fff" text-anchor="middle" role="img" aria-label="RAG flow: question, retrieve, augment, answer"><rect x="10" y="10" width="380" height="70" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="40" font-size="19" font-weight="bold">❓ Question</text><text x="200" y="64" font-size="15">“What does this fault code mean?”</text><path d="M200 82v22m-7-8l7 8 7-8" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="10" y="110" width="380" height="70" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="140" font-size="19" font-weight="bold">🔍 Retrieve</text><text x="200" y="164" font-size="15">Search manuals and bulletins</text><path d="M200 182v22m-7-8l7 8 7-8" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="10" y="210" width="380" height="70" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="240" font-size="19" font-weight="bold">🧩 Augment</text><text x="200" y="264" font-size="15">Add matching passages to the prompt</text><path d="M200 282v22m-7-8l7 8 7-8" fill="none" stroke="#f2b705" stroke-width="3"/><rect x="10" y="310" width="380" height="70" rx="10" fill="#10273f" stroke="#f2b705" stroke-width="2"/><text x="200" y="340" font-size="19" font-weight="bold">💬 Answer</text><text x="200" y="364" font-size="15">Response with sources</text></svg><figcaption>How a RAG system answers a question</figcaption></figure>
+
+<h2>Where it can help</h2>
+<ul>
+<li><strong>Diagnostics and service:</strong> a technician describes a symptom and gets the relevant repair steps and service bulletins.</li>
+<li><strong>Requirements engineering:</strong> engineers find related or conflicting requirements across large specifications.</li>
+<li><strong>Testing and validation:</strong> past test cases and defect reports help draft new test scenarios for an engineer to review.</li>
+<li><strong>Standards and compliance:</strong> teams locate the relevant clauses in documents such as ISO 26262 and check them at source.</li>
+<li><strong>In-car assistants:</strong> drivers ask questions in plain language and get answers from the owner’s manual for their model.</li>
+</ul>
+
+<h2>What makes it hard</h2>
+<p><strong>Versions matter.</strong> An answer from the wrong model year or software release can be worse than no answer, so filtering by variant is essential.</p>
+<p><strong>Documents are messy.</strong> Tables, wiring diagrams and signal definitions are difficult to split and search. Exact identifiers, such as fault codes, often need keyword search alongside semantic search.</p>
+<p><strong>It can still be wrong.</strong> RAG can reduce made-up answers but does not remove them. Sources should be visible, and safety-relevant outputs need human review.</p>
+<p><strong>Data is sensitive.</strong> Access rights must apply at retrieval time, so people only see what they are allowed to see.</p>
+
+<h2>Sample projects and applications</h2>
+<p>These are project ideas to illustrate the approach.</p>
+<ul>
+<li><strong>Fault code assistant:</strong> search service documents by code and symptom, and answer with page references.</li>
+<li><strong>Requirements checker:</strong> retrieve similar requirements and flag possible duplicates or conflicts for review.</li>
+<li><strong>Test case helper:</strong> draft test cases from a requirement and comparable past tests.</li>
+</ul>
+
+<h2>My takeaway</h2>
+<p>In automotive, I see the value of RAG less in clever conversation and more in traceability: finding the right information and showing where it came from. A good first project is a narrow one, with clean documents, a set of test questions and a clear measure of whether the right passage was retrieved.</p>
+</body>
+</html>
