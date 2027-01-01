@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Models and Synthetic Data | Pradeep Madana Gopalan</title>
+<style>
+:root{color-scheme:light dark}
+body{max-width:680px;margin:auto;padding:30px 20px;font:18px/1.7 "Segoe UI",system-ui,sans-serif}
+h1{line-height:1.2}
+h2{margin-top:32px}
+.flow{border-left:4px solid #f2b705;padding-left:14px;font-weight:600}
+</style>
+</head>
+<body>
+<p><a href="../index.html#blog">← Back to home</a></p>
+<h1>World Models and Synthetic Data: Testing What We Rarely See</h1>
+<p>21 October 2026</p>
+<p>A child running out from behind a van in heavy rain is exactly what a driving system must handle, and exactly what is hard to collect safely. World models and synthetic data aim to help fill that gap.</p>
+<figure style="margin:24px 0;text-align:center"><svg viewBox="0 0 400 270" style="width:100%;max-width:520px;background:#10273f;border-radius:12px" role="img" aria-label="A car's past path splitting into three possible futures">
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M20 150H150" stroke="#fff"/>
+<path d="M150 150C210 150 230 60 340 55" stroke="#6fb3ff" stroke-dasharray="10 10"/>
+<path d="M150 150H340" stroke="#f2b705" stroke-dasharray="10 10"/>
+<path d="M150 150C210 150 230 230 340 232" stroke="#ff8a65" stroke-dasharray="10 10"/>
+</g>
+<rect x="118" y="135" width="52" height="30" rx="9" fill="#fff"/>
+<g fill="#fff"><circle cx="355" cy="55" r="11" fill="#6fb3ff"/><circle cx="355" cy="150" r="11" fill="#f2b705"/><circle cx="355" cy="232" r="11" fill="#ff8a65"/></g>
+<g font-family="Segoe UI,sans-serif" font-size="14" fill="#fff"><text x="20" y="130">Observed past</text><text x="245" y="35">Change lane</text><text x="245" y="135">Keep lane</text><text x="245" y="258">Brake and turn</text></g>
+</svg><figcaption>One observed past, several possible futures (illustrative)</figcaption></figure>
+<h2>What is a world model?</h2>
+<p>It is a model that learns how a scene is likely to change over time, often depending on what the vehicle does. It can then generate possible futures, not just replay a recording.</p>
+<h2>Why it matters</h2>
+<p><strong>Rare cases:</strong> teams can create more examples of unusual and risky situations.</p>
+<p><strong>Variation:</strong> one scene can be changed by weather, lighting or the behaviour of other road users.</p>
+<h2>Under the hood</h2>
+<p>Put simply, the model estimates future observations from past observations and planned actions:</p>
+<p class="flow">p(o<sub>t+1:t+H</sub> | o<sub>≤t</sub>, a<sub>t:t+H−1</sub>)</p>
+<p>Here <em>o</em> is what the sensors see, <em>a</em> is the ego vehicle’s action and <em>H</em> is the prediction horizon. A common design has three parts:</p>
+<ul>
+<li><strong>Encoder:</strong> compresses camera or LiDAR data into compact latent states or tokens.</li>
+<li><strong>Dynamics model:</strong> predicts how those states evolve, often with an autoregressive transformer or a diffusion model.</li>
+<li><strong>Decoder:</strong> turns predicted states into video, point clouds or bird’s-eye-view occupancy.</li>
+</ul>
+<h2>Three ways to get synthetic data</h2>
+<p><strong>Physics-based simulation</strong> offers control and exact labels, but building realistic scenes takes effort. <strong>Neural reconstruction</strong>, such as NeRF or 3D Gaussian splatting, rebuilds recorded scenes and renders new viewpoints, with quality falling as you move far from the recording. <strong>Generative world models</strong> offer wide variety, but precise control and physical consistency are harder.</p>
+<h2>Open loop or closed loop?</h2>
+<p>In open-loop testing, the recording does not react to the system under test. In closed-loop testing, each decision changes what happens next, so errors can build up. Closed loop is more revealing, but it needs a model that stays consistent over time and responds correctly to actions.</p>
+<h2>How do you measure quality?</h2>
+<ul>
+<li><strong>Visual realism:</strong> FID for images and FVD for video. Good scores alone do not show physical correctness.</li>
+<li><strong>Geometry:</strong> Chamfer distance between predicted and measured point clouds.</li>
+<li><strong>Downstream value:</strong> change in mAP or tracking accuracy on a real test set after adding synthetic training data.</li>
+<li><strong>Behaviour:</strong> whether the driving stack makes the same decisions in matched real and synthetic scenes.</li>
+</ul>
+<p>For safety work, this evidence also has to fit a wider argument. ISO 21448 (SOTIF), which addresses hazards from functional limitations, is a relevant reference.</p>
+<h2>The catch</h2>
+<p>Realistic-looking is not the same as physically correct. Generated data can miss sensor effects or repeat biases from the training data, so results need checking against real measurements.</p>
+<h2>Sample projects and applications</h2>
+<p>These are project ideas to illustrate the approach.</p>
+<ul>
+<li><strong>Weather variation study:</strong> test whether synthetic rain or fog data improves object detection on real test images.</li>
+<li><strong>Edge case generator:</strong> vary pedestrian and vehicle behaviour in CARLA and find where a planner struggles.</li>
+<li><strong>Realism scorecard:</strong> compare real and synthetic LiDAR data using a few clear measures.</li>
+</ul>
+<h2>My takeaway</h2>
+<p>I see synthetic data as a complement to road testing, not a replacement. Its value depends on showing that what a system learns or passes in the generated world also holds in the real one.</p>
+</body>
+</html>
